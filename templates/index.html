@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My notes 2026</title>
+</head>
+<body>
+    <h1>List of notes</h1>
+    <div class="notes-container">
+        {% for note in notes %}
+            <div style="border: 1px solid #ccc; margin-bottom: 10px; padding: 10px;">
+                <h3>{{ note.title }}</h3>
+                <p>{{ note.text }}</p>
+                <p><strong>Category:</strong> {{ note.category.title }}</p>
+                {% if note.reminder %}
+                    <p><small>Reminder: {{ note.reminder|date:"d.m.Y H:i" }}</small></p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>Here is no notes</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
